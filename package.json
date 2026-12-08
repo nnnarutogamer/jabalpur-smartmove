@@ -1,0 +1,21 @@
+{
+  "name": "jabalpur-smartmove",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jabalpur SmartMove — Smart Mobility & Road Safety Management Platform",
+  "workspaces": [
+    "apps/frontend",
+    "apps/backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n \"API,WEB\" -c \"cyan,blue\" \"npm --workspace=@smartmove/backend run dev\" \"npm --workspace=@smartmove/frontend run dev\"",
+    "dev:backend": "npm --workspace=@smartmove/backend run dev",
+    "dev:frontend": "npm --workspace=@smartmove/frontend run dev",
+    "build": "npm --workspace=@smartmove/backend run build && npm --workspace=@smartmove/frontend run build",
+    "typecheck": "npm --workspace=@smartmove/backend run typecheck && npm --workspace=@smartmove/frontend run typecheck",
+    "test": "npm --workspace=@smartmove/backend run test && npm --workspace=@smartmove/frontend run test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
